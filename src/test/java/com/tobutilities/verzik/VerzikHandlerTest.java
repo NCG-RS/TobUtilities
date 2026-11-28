@@ -71,4 +71,16 @@ public class VerzikHandlerTest
 		verify(client, never()).setCameraYawTarget(256);
 		verify(client, never()).setCameraPitchTarget(128);
 	}
+
+	@Test
+	public void loggedInWithoutLocalPlayerDoesNotThrow()
+	{
+		when(client.getLocalPlayer()).thenReturn(null);
+
+		GameStateChanged event = new GameStateChanged();
+		event.setGameState(GameState.LOGGED_IN);
+		handler.onGameStateChanged(event);
+
+		verify(client, never()).setCameraYawTarget(org.mockito.ArgumentMatchers.anyInt());
+	}
 }

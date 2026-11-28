@@ -33,6 +33,10 @@ public class CommonUtils
 
 	public static int getRegionID(Client client) {
 		Player player = client.getLocalPlayer();
+		if (player == null)
+		{
+			return -1;
+		}
 		final LocalPoint playerLocation = player.getLocalLocation();
 		WorldPoint playerLocationPoint = WorldPoint.fromLocalInstance(client, playerLocation);
 		return playerLocationPoint.getRegionID();
